@@ -6,8 +6,10 @@ Give Claude a Mermaid diagram, describe your system, or point it at a Terraform,
 Bicep or CloudFormation export. Claude draws it on a board you can share, comment on and
 edit with your team.
 
-This is a skills-only plugin. It has no server and ships no code: it's instructions plus a
-set of open icons stored as JSON (JavaScript Object Notation).
+This is a skills-only plugin with no server: it's instructions plus a set of open icons
+stored as JSON (JavaScript Object Notation). It ships no programs. When you import the
+official cloud icons, Claude downloads the vendor's zip (only if you ask it to) and writes
+and runs a short Python converter on your computer, from a guide in the skill.
 
 ## What you need
 
@@ -106,7 +108,8 @@ as one piece. If you'd rather have bare icons with a label, ask for **plain icon
 
 ## Privacy, security and support
 
-The plugin collects nothing and sends nothing. See `PRIVACY.md`. To report a security
+The plugin collects nothing and sends nothing to its author. The only network request it
+makes is the vendor icon download, and only when you ask for it. See `PRIVACY.md`. To report a security
 problem, see `SECURITY.md`. For questions or bugs, open an
 [issue](https://github.com/DeezleSince74/deezle-tech-diagrams/issues).
 

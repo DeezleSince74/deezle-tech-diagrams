@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Deezle Tech Diagrams — User Manual</title>
 <meta name="author" content="Made With Deezle">
-<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.1, a Claude plugin that draws diagrams on a Claude Whiteboard.">
+<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.2, a Claude plugin that draws diagrams on a Claude Whiteboard.">
 <style>
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plexmono-400-latin.woff2") format("woff2"); font-weight: 400; }
@@ -92,7 +92,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h1>Deezle Whiteboard <span class="mark">Diagrams</span></h1>
   <p class="sub">Describe a system to Claude. Get a diagram on a whiteboard your team can share, comment on and edit.</p>
   <div class="shot"><img src="images/cards.png" width="1671" height="796" alt="Three rows of cloud service cards on a whiteboard: AWS, Azure and Google Cloud"></div>
-  <div class="meta"><span>User manual · <b>Version 0.3.1</b></span><span>madewithdeezle.com</span></div>
+  <div class="meta"><span>User manual · <b>Version 0.3.2</b></span><span>madewithdeezle.com</span></div>
 </div>
 
 <!-- ============ CONTENTS ============ -->
@@ -134,7 +134,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
     <tr><th>Item</th><th>Details</th></tr>
     <tr><td>Claude plan</td><td>A paid plan with Whiteboards turned on. Whiteboards is in beta. It's on by default for Team plans and off by default for Enterprise plans, where an admin turns it on under Organization settings &gt; Artifacts.</td></tr>
     <tr><td>Claude app</td><td>Claude Code 2.1.275 or later, or Cowork.</td></tr>
-    <tr><td>Anything else?</td><td>No. The plugin is instructions plus icons. It runs no server and installs no code.</td></tr>
+    <tr><td>Anything else?</td><td>No. The plugin is instructions plus icons. It runs no server and installs no programs. Importing official icons runs a short converter Claude writes on your computer.</td></tr>
   </table>
 </section>
 
@@ -268,10 +268,10 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 <section class="chapter">
   <p class="label"><span class="num">08</span>Trust</p>
   <h2>Privacy and safety</h2>
-  <p class="lede">The plugin is instructions and icons. It has no server and ships no code.</p>
+  <p class="lede">The plugin is instructions and icons. It has no server and ships no programs.</p>
   <ul>
     <li><b>It adds no outside service.</b> Your board is a Claude Whiteboard in your own Claude account, and it stays private until you share it.</li>
-    <li><b>Nothing goes to Made With Deezle.</b> We run no servers for it to reach. The only download is an official icon zip from the vendor's own page, and only when you ask: you can download it yourself, or have Claude do it after you agree to the vendor's terms.</li>
+    <li><b>Nothing goes to Made With Deezle.</b> We run no servers for it to reach. The only download is an official icon zip from the vendor's own page, and only when you ask: you can download it yourself, or have Claude do it after you agree to the vendor's terms. Claude then converts the icons with a short Python script it writes on your computer, from a guide in the skill.</li>
     <li><b>Imported icons stay with you.</b> They're saved in <code>~/.deezle-tech-diagrams/icons</code> on your computer. Ask Claude to remove them any time.</li>
     <li><b>It needs no extra sign-in</b> beyond your Claude account.</li>
   </ul>
@@ -305,7 +305,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Get help</h3>
   <p>Visit madewithdeezle.com.</p>
 
-  <div class="end">Deezle Tech Diagrams 0.3.1 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
+  <div class="end">Deezle Tech Diagrams 0.3.2 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
 </section>
 
 </body>
