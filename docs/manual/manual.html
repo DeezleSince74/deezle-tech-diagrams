@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Deezle Tech Diagrams — User Manual</title>
 <meta name="author" content="Made With Deezle">
-<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.0, a Claude plugin that draws diagrams on a Claude Whiteboard.">
+<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.1, a Claude plugin that draws diagrams on a Claude Whiteboard.">
 <style>
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plexmono-400-latin.woff2") format("woff2"); font-weight: 400; }
@@ -92,7 +92,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h1>Deezle Whiteboard <span class="mark">Diagrams</span></h1>
   <p class="sub">Describe a system to Claude. Get a diagram on a whiteboard your team can share, comment on and edit.</p>
   <div class="shot"><img src="images/cards.png" width="1671" height="796" alt="Three rows of cloud service cards on a whiteboard: AWS, Azure and Google Cloud"></div>
-  <div class="meta"><span>User manual · <b>Version 0.3.0</b></span><span>madewithdeezle.com</span></div>
+  <div class="meta"><span>User manual · <b>Version 0.3.1</b></span><span>madewithdeezle.com</span></div>
 </div>
 
 <!-- ============ CONTENTS ============ -->
@@ -212,11 +212,12 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Official AWS, Azure and Google Cloud icons</h3>
   <p>The official cloud icons belong to Amazon, Microsoft and Google, so the plugin doesn't ship them. Each person gets their own copy, under the vendor's terms. Ask <span class="prompt">"use the official AWS icons"</span> (or Azure, or Google Cloud), and Claude:</p>
   <ol>
-    <li>Gives you the vendor's official icon page and asks you to read its terms.</li>
-    <li>Asks you to download the icon zip from that page yourself and hand Claude the file.</li>
-    <li>Converts the icons on your computer into <code>~/.deezle-tech-diagrams/icons</code>.</li>
+    <li>Asks whether you'll hand it the files or want it to download them.</li>
+    <li>To hand them over, you download the icon zip from the vendor's official page yourself, or upload icon files you converted on another computer. For a download, Claude gives you the vendor's page, asks you to read its terms, and downloads the zip only after you say you agree.</li>
+    <li>Converts the icons into <code>~/.deezle-tech-diagrams/icons</code>.</li>
   </ol>
   <p>Until you import a vendor's set, its services use open icons or plain shapes. Once you import it, that vendor's official icons become the default for its services on every new board. Ask <span class="prompt">"which icons do I have?"</span> to check, or <span class="prompt">"remove the imported icons"</span> to undo it.</p>
+  <p>A cloud session can't see your computer. When a board needs a vendor you imported at home, Claude offers to take an upload of your converted icon files (from <code>~/.deezle-tech-diagrams/icons</code>) or to download the vendor's zip for you, and uses the icons for that chat.</p>
 </section>
 
 <!-- ============ 06 ============ -->
@@ -270,7 +271,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <p class="lede">The plugin is instructions and icons. It has no server and ships no code.</p>
   <ul>
     <li><b>It adds no outside service.</b> Your board is a Claude Whiteboard in your own Claude account, and it stays private until you share it.</li>
-    <li><b>It makes no network requests.</b> You download the official icons yourself, from each vendor's own page.</li>
+    <li><b>Nothing goes to Made With Deezle.</b> We run no servers for it to reach. The only download is an official icon zip from the vendor's own page, and only when you ask: you can download it yourself, or have Claude do it after you agree to the vendor's terms.</li>
     <li><b>Imported icons stay with you.</b> They're saved in <code>~/.deezle-tech-diagrams/icons</code> on your computer. Ask Claude to remove them any time.</li>
     <li><b>It needs no extra sign-in</b> beyond your Claude account.</li>
   </ul>
@@ -304,7 +305,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Get help</h3>
   <p>Visit madewithdeezle.com.</p>
 
-  <div class="end">Deezle Tech Diagrams 0.3.0 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
+  <div class="end">Deezle Tech Diagrams 0.3.1 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
 </section>
 
 </body>

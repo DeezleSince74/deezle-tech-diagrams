@@ -83,6 +83,15 @@ vendor refs for those services from the start. Keep open icons for things no imp
 runs (Stripe, Datadog, a self-hosted PostgreSQL server) and for vendors not imported. Use
 the open icons instead only if the person asks for them.
 
+If the board has services from a vendor that isn't in that folder, offer once, before you
+draw, to add their official icons, and let them pick the route: they upload the icon files
+they already converted on another computer (`azure-1.json` and so on, from
+`~/.deezle-tech-diagrams/icons/` there) or the vendor's zip, or you download the zip from the
+vendor's official page once they agree to its terms. A cloud session can't see the person's
+own computer, so one of these is how official icons reach it. On a yes, follow the
+import-icons skill, then draw. If they skip it,
+draw with open icons and don't ask again in this chat.
+
 If a vendor ref isn't imported, use the `open:kind-*` icon that fits the service (`compute`,
 `database`, `storage`, `network`, `security`, `analytics`, `marketplace`, `thirdparty`,
 `other`), or `open:googlecloud` for a Google Cloud service with no better match. If nothing
@@ -91,14 +100,18 @@ vendor icons fell back, say so once in the final reply and mention that the impo
 skill adds the official ones.
 
 **Cards (the default).** Draw each service in an architecture or infrastructure-as-code
-diagram as a card: one `image`, 240 wide and 80 tall. Build its `src` like this, all on one
-line:
+diagram as a card: one `image`, 240 wide and H tall. The card grows with its label, so
+first count the label's lines: about 18 characters fit on a line, so L is the label's
+length divided by 18, rounded up, and at most 3 (shorten a label that needs more). H is
+58 + 22 × L (80, 102 or 124). Give every card in a row the H of the row's tallest card, so
+arrows between them run straight. Build its `src` like this, all on one line:
 
-`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' data-look='clean'>`
-then three shadow boxes, `<rect x='2' y='6' width='236' height='66' rx='14' fill='%23142a5a' opacity='0.05'/>`
-(again with x 3, y 8, width 234 and x 4, y 10, width 232, all height 66), then the card,
-`<rect x='0.5' y='0.5' width='239' height='71' rx='14' fill='%23ffffff' stroke='ACCENT' stroke-opacity='0.45'/>`,
-then `<g transform='translate(15,16) scale(S)'>ICON</g></svg>`.
+`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 H' data-look='clean'>`
+then three shadow boxes, `<rect x='2' y='6' width='236' height='H-14' rx='14' fill='%23142a5a' opacity='0.05'/>`
+(again with x 3, y 8, width 234 and x 4, y 10, width 232, all height H − 14), then the card,
+`<rect x='0.5' y='0.5' width='239' height='H-9' rx='14' fill='%23ffffff' stroke='ACCENT' stroke-opacity='0.45'/>`,
+then `<g transform='translate(15,16) scale(S)'>ICON</g></svg>`. Write the numbers worked out,
+never `H-14` as text: for H 102 the shadows are 88 tall and the card 93.
 
 ICON is the icon's `src` with the leading `data:image/svg+xml,<svg …>` and the final `</svg>`
 removed. S is 40 divided by the icon's `w`. ACCENT is `%23FF9900` for AWS, `%230078D4` for
@@ -109,8 +122,10 @@ card image and both text elements the same `groups` value, `["g-<card image id>"
 three drag as one piece. Don't lock them: a locked element loses its groups.
 
 If a card's icon isn't found, draw the card without the `<g>` icon part and start its text at
-x + 24. Keep the small line under about 22 characters (shorten the service name), and give the
-label `wrap` 160. Place cards 320 apart across and 160 apart down.
+x + 24. The small line has no wrap, so keep it to 22 characters or fewer: shorten the service
+name, and drop the provider if it still doesn't fit. Give the label `wrap` 160. Place cards
+320 apart across and 160 apart down, plus the extra height of the taller row (H − 80), so
+there's always room for an arrow between rows.
 
 **Plain icons (only when asked).** If the person asks for plain or bare icons instead of
 cards, draw each service as an `image` 64 × 64 with the icon, plus a `text` label. A service

@@ -1,8 +1,8 @@
 {
   "name": "deezle-tech-diagrams",
   "displayName": "Deezle Tech Diagrams",
-  "description": "Draw cloud architecture (Mermaid architecture-beta), data models (erDiagram), flowcharts and state machines on a Claude Whiteboard. Also reads Terraform, Pulumi, Bicep and CloudFormation exports. Ships open icons; an import skill converts the official AWS, Azure and Google Cloud icons you download from each vendor's own page. Skills only: no server, no code, no network requests.",
-  "version": "0.3.0",
+  "description": "Draw cloud architecture (Mermaid architecture-beta), data models (erDiagram), flowcharts and state machines on a Claude Whiteboard. Also reads Terraform, Pulumi, Bicep and CloudFormation exports. Ships open icons; an import skill adds the official AWS, Azure and Google Cloud icons from each vendor's own page, downloaded by you or, after you agree to the vendor's terms, by Claude. Skills only: no server, no code.",
+  "version": "0.3.1",
   "author": {
     "name": "Derek Frempong"
   },

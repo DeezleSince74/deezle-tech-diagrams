@@ -70,11 +70,18 @@ The official cloud icons belong to Amazon, Microsoft and Google, so this plugin 
 them. Each person gets their own copy, under the vendor's terms. Ask *"use the official AWS
 icons"* (or Azure, or Google Cloud), and the **import-icons** skill:
 
-1. Gives you the vendor's official icon page and asks you to read its terms.
-2. Asks you to download the icon zip from that page yourself and hand Claude the file.
-3. Converts the icons on your computer into `~/.deezle-tech-diagrams/icons`.
+1. Asks whether you'll hand Claude the files or want Claude to download them.
+2. To hand them over, you download the icon zip from the vendor's official page yourself (or
+   upload icon files you converted on another computer). For a download, Claude gives you the
+   vendor's official page, asks you to read its terms, and downloads the zip from that page
+   only after you say you agree.
+3. Converts the icons into `~/.deezle-tech-diagrams/icons`.
 
-The plugin never downloads anything and makes no network requests. Until you import a
+Tip: keep the converted files. Uploading them in a new session is the fastest route, because
+they need no download or conversion.
+
+Nothing goes to Made With Deezle, which has no server for the plugin to reach. The only
+download is that icon zip, from the vendor's own page, and only when you ask for it. Until you import a
 vendor's set, its services are drawn with open category icons or plain shapes. Once you
 import it, that vendor's official icons become the default for its services on every new
 board. Ask *"which
@@ -93,7 +100,9 @@ as one piece. If you'd rather have bare icons with a label, ask for **plain icon
 - Imported icons that used color gradients are shown in one flat color, and a few that the
   board can't draw are left out.
 - Imported icons are saved on your computer, so they last in Claude Code and Cowork. In a
-  chat with no saved files, they last only for that chat.
+  chat with no saved files, they last only for that chat. A cloud session can't see your
+  computer, so Claude offers to take an upload of the icon files you already converted
+  (from `~/.deezle-tech-diagrams/icons`) and uses them for that chat.
 
 ## Privacy, security and support
 

@@ -10,14 +10,17 @@ author or to anyone else.
 
 ## Network requests
 
-None. The plugin never downloads anything. If you want the official AWS, Azure or Google
-Cloud icons, you download the zip yourself from the vendor's own page and hand Claude the
-file.
+Nothing goes to Made With Deezle: there is no server of ours for the plugin to reach. The
+only download is the official AWS, Azure or Google Cloud icon zip, and only if you choose that: you can download it yourself and hand Claude the file, or ask Claude
+to download it from the vendor's own page after you agree to the vendor's terms. Nothing is
+sent to the plugin's author or anyone else.
 
 ## What it stores on your computer
 
 Only icons you choose to import. They are saved in `~/.deezle-tech-diagrams/icons`
-(the `.deezle-tech-diagrams/icons` folder in your home folder). Ask Claude to
+(the `.deezle-tech-diagrams/icons` folder in your home folder). In a cloud session, you can
+upload those files yourself to use them there; Claude never reaches into your computer to
+get them. Ask Claude to
 *"remove the imported icons"*, or delete that folder, to remove them.
 
 ## Your boards

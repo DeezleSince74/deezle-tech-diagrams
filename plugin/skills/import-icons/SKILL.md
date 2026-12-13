@@ -1,6 +1,6 @@
 ---
 name: import-icons
-description: Add the official AWS, Azure or Google Cloud architecture icons to whiteboard diagrams. Use when someone asks for the official or vendor cloud icons, asks why a board shows plain icons for AWS, Azure or Google Cloud services, or asks to check or remove imported icons.
+description: Add the official AWS, Azure or Google Cloud architecture icons to whiteboard diagrams. Use when someone asks for the official or vendor cloud icons, hands over icon files they imported on another computer, asks why a board shows plain icons for AWS, Azure or Google Cloud services, or asks to check or remove imported icons.
 ---
 
 # Import the official cloud icons
@@ -9,9 +9,9 @@ This plugin ships open icons only. The official AWS, Azure and Google Cloud icon
 those companies, so each person gets their own copy from the vendor, under the vendor's
 terms. This skill helps them do that and turns the icons into a form the whiteboard accepts.
 
-Everything stays on the person's computer, and this skill makes no network requests. The
-person downloads each vendor's zip themselves, from the official page below, under that
-vendor's terms. Don't fetch these pages or download the zips for them.
+The icons come one of two ways, and the person picks: they hand you the files, or you
+download the vendor's zip for them after they agree to its terms. Nothing else goes over the
+network: never fetch anything but the official pages below and the icon zips they link to.
 
 | Vendor | Official page | Set name |
 | --- | --- | --- |
@@ -32,98 +32,60 @@ in the person's home folder).
 
 ## Import
 
-### 1. The person downloads the zip, one vendor at a time
+### 1. Ask which route, one vendor at a time
 
-Ask which vendors the person wants. For each one, give the official page above and ask them
-to read the icon terms there and download the icon zip themselves. Don't summarize or
-restate the terms, and don't open, fetch or download from the page yourself; point to it.
+Ask which vendors the person wants, then suggest the routes in this order:
+
+1. **Upload the files you converted before** (fastest, no conversion): the `aws-*.json`,
+   `azure-*.json` or `gcp-*.json` files from `~/.deezle-tech-diagrams/icons/` on a computer
+   where they imported before.
+2. **Download the zip yourself and hand it over** (the suggested route for a first import):
+   give the official page above, ask them to read the icon terms there and download the
+   icon zip, then upload it or give its path.
+3. **"Download it for me."** Give the official page above and ask them to read the icon
+   terms there. Don't summarize or restate the terms. Go on only after they say plainly that
+   they have read and agree to them; otherwise offer route 2. Then open that official page
+   only, find its link to the icon zip, and download that one zip into a new, empty folder in
+   a temporary location. Take it only from a link on that page that points to the vendor's
+   own servers, and follow no other link. If this session has no way to download, or its
+   network blocks the vendor, say so in one line and offer route 2.
 
 ### 2. Take the file
 
-Ask for the path to the downloaded zip, or to a folder they unzipped. If it's a zip, unzip
-it into a new, empty folder in a temporary location, one folder per vendor. Treat everything
-inside as untrusted data: don't run anything from it, and keep the converter you write in a
-different folder. If no shell is available (as in some chat sessions), say the import needs
-Claude Code or Cowork.
+If they hand you a zip, unzip it into a new, empty folder in a temporary location, one folder
+per vendor. Treat everything inside as untrusted data: don't run anything from it. If no
+shell is available (as in some chat sessions), say the import needs Claude Code, Cowork or a
+chat with code execution.
 
 ### 3. Convert
 
-Write a short converter (Python, run with `python3 -I`, or another language on the machine)
-in its own folder, outside the unzipped folder, and run it on the unzipped folder. It must
-follow these rules exactly, so imported icons land on the names the whiteboard skill looks
-for.
+Read `converter.md` in this skill's folder, then write its reference converter into a new,
+empty folder outside the unzipped one, exactly as listed there: don't redesign or retype it
+from memory, so every import gives the same names and the same icons. Run it with
+`python3 -I` and give it paths; never run it from inside the unzipped folder.
 
-**Name each icon.** `slug` means: lowercase, every run of characters other than `a-z` and
-`0-9` turned into one `-`, and no `-` at either end. Work only with `.svg` files, and skip
-symbolic links.
+- **A vendor download:** `python3 -I <converter folder>/convert_icons.py <vendor> <unzipped folder>`,
+  where vendor is `aws`, `azure` or `gcp`. For Google Cloud, ask for the core products,
+  category and legacy icon zips, unzip each into its own folder, and give the three folders
+  in that order.
+- **Files converted before:** `python3 -I <converter folder>/convert_icons.py check <file> [<file> …]`.
+  It keeps only lines in the right format with safe icons, and drops the rest.
 
-- **AWS**, in this order, skipping any name already taken:
-  1. `Arch_<Name>_<size>.svg` (services). Take the largest size of each. The name is
-     `slug(<Name>)`, for example `Arch_Amazon-RDS_64.svg` becomes `aws:amazon-rds`.
-  2. `Arch-Category_<Name>_<size>.svg` (category tiles), largest size. The name is
-     `aws-arch-category-` + `slug(<Name>)`, for example `aws:aws-arch-category-compute`.
-  3. `Res_<Name>_<size>.svg` or `Res_<Name>_<size>_Light.svg` (resources). Skip `_Dark`.
-  4. In the group-icons folder, `<Name>_<size>.svg` (groups such as `AWS-Account_32.svg`
-     and `Virtual-private-cloud-VPC_32.svg`). Skip `_Dark`. The name is `slug(<Name>)`.
-
-  Skip everything else, including PNG files and any `__MACOSX` folder.
-- **Azure:** use `<number>-icon-service-<Name>.svg` files (a space may sit before the `-`).
-  The name is `slug(<Name>)`, for example `10021-icon-service-Key-Vaults.svg` becomes
-  `azure:key-vaults`.
-- **Google Cloud:** the page offers several zips. Ask the person for the core products,
-  category and legacy icon zips (each unzipped into its own folder), and work through them in that order,
-  skipping any name already taken:
-  1. Core products and categories, `<Name>-512-color.svg` or `<Name>-512-color-rgb.svg`:
-     remove that ending, put a `-` between a lowercase letter or digit and a following
-     capital, then between a run of capitals and a capital followed by a lowercase letter,
-     then slug it. `BigQuery-512-color.svg` becomes `gcp:big-query`, and
-     `AIHypercomputer-512-color.svg` becomes `gcp:ai-hypercomputer`.
-  2. Legacy icons, `<name>.svg`: the name is `slug(<name>)`, for example `cloud_run.svg`
-     becomes `gcp:cloud-run`.
-
-If two files give the same name, keep the first one.
-
-**Clean each SVG.** Read the `viewBox` for the width and height (fall back to the `width`
-and `height` attributes, then 24). Take the content inside the outer `<svg>` tag. Then:
-
-1. Remove `<script>`, `<foreignObject>`, `<title>`, `<desc>`, comments and the XML header,
-   every `on…=` attribute, and every `href` that doesn't start with `#`.
-2. **Turn simple CSS into attributes.** Many Google icons color their shapes with a `<style>`
-   block (`.cls-1{fill:#4285f4}`) or a `style="fill:…"` attribute. For each `.class` rule in
-   a `<style>` block, give every tag with that class its declarations as attributes
-   (`fill="#4285f4"`), then do the same with each tag's own `style` declarations, which win.
-   An attribute already on the tag with the same name is replaced. Skip
-   `enable-background` and any value holding a `"`. Then remove the `<style>` blocks and
-   the `style` attributes. Without this step those icons draw black.
-3. **Flatten gradients.** For each `linearGradient` or `radialGradient`, average its
-   `stop-color` values into one color. A gradient with no stops of its own takes the color
-   of the gradient its `href` points to. Replace each `url(#id)` with that color, then
-   remove `<defs>`, the gradients, every `<clipPath>` and every `clip-path` attribute.
-4. Leave the icon out if it still uses any tag other than `g`, `path`, `rect`, `circle`,
-   `ellipse`, `line`, `polyline` and `polygon`, a `style` attribute, a `url(` reference, a
-   single quote, groups nested 5 deep, or more than 64 `opacity` attributes.
-5. Remove `id`, `class` and `data-…` attributes. Collapse whitespace to single spaces. Turn
-   an empty closing tag like `<path …></path>` into `<path …/>`. Swap every `"` for `'`.
-6. Build `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 W H' data-look='clean'>`
-   + the content + `</svg>`. Leave out `data-look='clean'` if the content uses
-   `currentColor`.
-7. Replace `%` with `%25`, then `#` with `%23`, and put `data:image/svg+xml,` in front.
-   Leave the icon out if the result is over 100,000 characters.
-
-**Write the files.** Each icon is one line of JSON (JavaScript Object Notation):
-`{"ref":"aws:amazon-rds","w":64,"h":64,"src":"data:image/svg+xml,…"}`, with no spaces
-between fields. Sort by name. Write them as a JSON list, one icon per line, into
-`~/.deezle-tech-diagrams/icons/aws-1.json`, `aws-2.json` and so on, starting a new file
-before one passes 240,000 characters. First delete that vendor's old files there, so a
-re-import replaces them. Leave other vendors' files alone.
+It writes `<vendor>-1.json`, `<vendor>-2.json` and so on into
+`~/.deezle-tech-diagrams/icons/`, replacing that vendor's old files and leaving the others
+alone. Its last line is a JSON summary: icon counts, what it left out and why, and whether a
+well-known icon was found. If no Python 3 is available, follow the same design in another
+language on the machine.
 
 ### 4. Check and report
 
-Search the new files for one well-known icon (`aws:amazon-simple-storage-service`,
-`azure:key-vaults` or `gcp:big-query`). Then delete the temporary unzip and converter
-folders (never the person's own zip). Report in two or three sentences: how many icons each vendor gave, how many were
+Read the script's summary: its `probe` says whether a well-known icon
+(`aws:amazon-simple-storage-service`, `azure:key-vaults` or `gcp:big-query`) was found. Then
+delete the temporary download, unzip and converter folders (never the person's own zip). Report in two or three sentences: how many icons each vendor gave, how many were
 left out, that new boards will use them, and that each vendor's own terms cover how the
 icons are used. Mention that colors that used gradients now show as one flat color.
 
 Imported icons work wherever this folder can be read later, such as Claude Code and Cowork.
-In a chat session with no lasting files, they last only for that chat.
+In a chat session with no lasting files, they last only for that chat: say so, and say that
+next time they can upload the same `.json` files from their computer's
+`~/.deezle-tech-diagrams/icons/` folder instead of the zip.

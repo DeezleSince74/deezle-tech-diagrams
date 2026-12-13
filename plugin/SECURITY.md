@@ -10,9 +10,10 @@ have a security report, without the details, and you'll be contacted.
 
 ## What the plugin does
 
-The plugin ships no code and makes no network requests. Its skills tell Claude how to draw
-whiteboards and how to convert icon zips you downloaded yourself. During an icon import,
-Claude unzips your file into a new, empty temporary folder, treats its contents as
+The plugin ships no code and never contacts Made With Deezle, which runs no servers. Its skills tell Claude how
+to draw whiteboards and how to convert official icon zips. If you ask Claude to download a
+zip for you, it fetches only the vendor's official icon page and the zip that page links to
+on the vendor's own servers. During an icon import, Claude unzips the file into a new, empty temporary folder, treats its contents as
 untrusted data, never runs anything from it, and writes only to
 `~/.deezle-tech-diagrams/icons`.
 
