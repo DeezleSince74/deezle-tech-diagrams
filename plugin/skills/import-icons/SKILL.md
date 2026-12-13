@@ -9,9 +9,9 @@ This plugin ships open icons only. The official AWS, Azure and Google Cloud icon
 those companies, so each person gets their own copy from the vendor, under the vendor's
 terms. This skill helps them do that and turns the icons into a form the whiteboard accepts.
 
-The icons come one of two ways, and the person picks: they hand you the files, or you
-download the vendor's zip for them after they agree to its terms. Nothing else goes over the
-network: never fetch anything but the official pages below and the icon zips they link to.
+The person downloads the icons themselves and hands you the files. Never download, fetch or
+open anything from the web for this skill: give them the official page below and wait for the
+files.
 
 | Vendor | Official page | Set name |
 | --- | --- | --- |
@@ -34,21 +34,17 @@ in the person's home folder).
 
 ### 1. Ask which route, one vendor at a time
 
-Ask which vendors the person wants, then suggest the routes in this order:
+Ask which vendors the person wants, then suggest the two routes in this order:
 
 1. **Upload the files you converted before** (fastest, no conversion): the `aws-*.json`,
    `azure-*.json` or `gcp-*.json` files from `~/.deezle-tech-diagrams/icons/` on a computer
    where they imported before.
 2. **Download the zip yourself and hand it over** (the suggested route for a first import):
    give the official page above, ask them to read the icon terms there and download the
-   icon zip, then upload it or give its path.
-3. **"Download it for me."** Give the official page above and ask them to read the icon
-   terms there. Don't summarize or restate the terms. Go on only after they say plainly that
-   they have read and agree to them; otherwise offer route 2. Then open that official page
-   only, find its link to the icon zip, and download that one zip into a new, empty folder in
-   a temporary location. Take it only from a link on that page that points to the vendor's
-   own servers, and follow no other link. If this session has no way to download, or its
-   network blocks the vendor, say so in one line and offer route 2.
+   icon zip, then upload it or give its path. Don't summarize or restate the terms.
+
+If they ask you to download it for them, say this plugin doesn't download anything, and give
+the official page.
 
 ### 2. Take the file
 
@@ -81,7 +77,7 @@ language on the machine.
 
 Read the converter's summary: its `probe` says whether a well-known icon
 (`aws:amazon-simple-storage-service`, `azure:key-vaults` or `gcp:big-query`) was found. Then
-delete the temporary download, unzip and converter folders (never the person's own zip). Report in two or three sentences: how many icons each vendor gave, how many were
+delete the temporary unzip and converter folders (never the person's own zip). Report in two or three sentences: how many icons each vendor gave, how many were
 left out, that new boards will use them, and that each vendor's own terms cover how the
 icons are used. Mention that colors that used gradients now show as one flat color.
 

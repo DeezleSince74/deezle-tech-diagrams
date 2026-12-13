@@ -1,42 +1,42 @@
 # Privacy
 
 Deezle Tech Diagrams is a skills-only plugin. It is instructions and a set of open
-icons stored as JSON (JavaScript Object Notation) files. It has no server. It ships no code. When you import official icons, Claude writes a short
-Python converter from a spec in the import skill and runs it on your computer for that import only, then deletes it. It uses no network.
+icons stored as JSON (JavaScript Object Notation) files. It has no server and contains no code
+files. When you import official icons, Claude writes a short Python converter from a spec in
+the import skill and runs it on your computer.
 
 ## What it collects
 
-Nothing. The plugin has no analytics, no tracking and no accounts. It sends nothing about you
-to the author or to anyone else.
+Nothing. The plugin has no analytics, no tracking and no accounts. It sends nothing to the
+author.
 
 ## Network requests
 
-Nothing goes to Made With Deezle: there is no server of ours for the plugin to reach. The
-only download is the official AWS, Azure or Google Cloud icon zip, and only if you choose that: you can download it yourself and hand Claude the file, or ask Claude
-to download it from the vendor's own page after you agree to the vendor's terms. In that case
-Claude contacts only the vendor's official icon page and the server it links to for the zip:
+The plugin makes none of its own and never downloads anything. If you want the official AWS,
+Azure or Google Cloud icons, you download the zip yourself from the vendor's own page and hand
+Claude the file. Your boards are saved in your Claude account (see below).
 
-- AWS: `aws.amazon.com` and the download link on that page
-- Azure: `learn.microsoft.com` and `arch-center.azureedge.net`
-- Google Cloud: `cloud.google.com` and the download links on that page
+## What it reads and writes on your computer
 
-Like any web request, the vendor's server sees that a download was made. Nothing about you or
-your diagrams is sent, and nothing goes to the plugin's author.
+- **Reads:** files you hand Claude (a Mermaid file, an infrastructure-as-code export, an icon
+  zip or converted icon files) and the imported icons in `~/.deezle-tech-diagrams/icons`
+  (the `.deezle-tech-diagrams/icons` folder in your home folder), which Claude checks before
+  drawing.
+- **Writes:** during an import, Claude unzips the icons into a temporary folder, writes and
+  runs the converter in another one, saves the converted icons in
+  `~/.deezle-tech-diagrams/icons`, and then deletes both temporary folders. The converter makes
+  no network requests.
+- **Deletes:** the temporary folders after an import, and imported icons only when you ask
+  (*"remove the imported icons"*). You can also delete that folder yourself.
 
-## What it stores on your computer
-
-Only icons you choose to import. During an import, Claude also uses a temporary folder for
-the zip, the unzipped files and the converter, and deletes it when the import is done. The
-icons are saved in `~/.deezle-tech-diagrams/icons`
-(the `.deezle-tech-diagrams/icons` folder in your home folder). In a cloud session, you can
-upload those files yourself to use them there; Claude never reaches into your computer to
-get them. Ask Claude to
-*"remove the imported icons"*, or delete that folder, to remove them.
+In a cloud session, Claude can't see your computer, so you upload the converted icon files to
+use them there.
 
 ## Your boards
 
-The diagrams you draw are Claude Whiteboards. They live in your Claude account, under
-Anthropic's privacy policy, not with this plugin.
+The diagrams you draw are Claude Whiteboards, made with Claude's own whiteboard tool. Each
+board, including anything Claude took from a file you handed it, is saved in your Claude
+account under Anthropic's privacy policy, not with this plugin.
 
 ## Questions
 

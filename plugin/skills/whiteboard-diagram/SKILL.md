@@ -86,9 +86,9 @@ the open icons instead only if the person asks for them.
 If the board has services from a vendor that isn't in that folder, offer once, before you
 draw, to add their official icons, and let them pick the route: they upload the icon files
 they already converted on another computer (`azure-1.json` and so on, from
-`~/.deezle-tech-diagrams/icons/` there) or the vendor's zip, or you download the zip from the
-vendor's official page once they agree to its terms. A cloud session can't see the person's
-own computer, so one of these is how official icons reach it. On a yes, follow the
+`~/.deezle-tech-diagrams/icons/` there) or the vendor's zip, which they download themselves
+from the vendor's official page. A cloud session can't see the person's own computer, so an
+upload is how official icons reach it. On a yes, follow the
 import-icons skill, then draw. If they skip it,
 draw with open icons and don't ask again in this chat.
 

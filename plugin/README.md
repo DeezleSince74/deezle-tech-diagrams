@@ -7,9 +7,9 @@ Bicep or CloudFormation export. Claude draws it on a board you can share, commen
 edit with your team.
 
 This is a skills-only plugin with no server: it's instructions plus a set of open icons
-stored as JSON (JavaScript Object Notation). It ships no code. When you import the official cloud icons, Claude downloads
-the vendor's zip (only if you ask it to), then writes a short Python converter from a spec in
-the skill and runs it on your computer. The converter uses no network.
+stored as JSON (JavaScript Object Notation). The plugin contains no code files and makes no network requests of its own. When you import
+the official cloud icons, you download the vendor's zip yourself and hand it to Claude, which
+writes a short Python converter from a spec in the skill and runs it on your computer.
 
 ## What you need
 
@@ -72,18 +72,17 @@ The official cloud icons belong to Amazon, Microsoft and Google, so this plugin 
 them. Each person gets their own copy, under the vendor's terms. Ask *"use the official AWS
 icons"* (or Azure, or Google Cloud), and the **import-icons** skill:
 
-1. Asks whether you'll hand Claude the files or want Claude to download them.
-2. To hand them over, you download the icon zip from the vendor's official page yourself (or
-   upload icon files you converted on another computer). For a download, Claude gives you the
-   vendor's official page, asks you to read its terms, and downloads the zip from that page
-   only after you say you agree.
+1. Asks you for the icon files: upload icon files you converted on another computer, or
+   download the icon zip yourself from the vendor's official page (Claude gives you the link
+   and asks you to read the terms there) and hand it over.
+2. Unzips it into a temporary folder, then writes and runs a short Python converter there.
 3. Converts the icons into `~/.deezle-tech-diagrams/icons`.
 
 Tip: keep the converted files. Uploading them in a new session is the fastest route, because
 they need no download or conversion.
 
-Nothing goes to Made With Deezle, which has no server for the plugin to reach. The only
-download is that icon zip, from the vendor's own page, and only when you ask for it. Until you import a
+Nothing goes to Made With Deezle, which has no server for the plugin to reach. The plugin
+downloads nothing: you get the icon zip yourself. Until you import a
 vendor's set, its services are drawn with open category icons or plain shapes. Once you
 import it, that vendor's official icons become the default for its services on every new
 board. Ask *"which
@@ -108,8 +107,9 @@ as one piece. If you'd rather have bare icons with a label, ask for **plain icon
 
 ## Privacy, security and support
 
-The plugin collects nothing and sends nothing to its author. The only network request it
-makes is the vendor icon download, and only when you ask for it. See `PRIVACY.md`. To report a security
+The plugin collects nothing and sends nothing to its author. It makes no network requests of
+its own. The boards it draws are Claude Whiteboards, saved in your Claude account, so a
+diagram and anything Claude takes from a file you hand it go there. See `PRIVACY.md`. To report a security
 problem, see `SECURITY.md`. For questions or bugs, open an
 [issue](https://github.com/DeezleSince74/deezle-tech-diagrams/issues).
 
