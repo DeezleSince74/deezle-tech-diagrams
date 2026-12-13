@@ -37,11 +37,11 @@ In Claude Code 2.1.275 or later:
 
 | Diagram | Drawn as |
 | --- | --- |
-| `architecture-beta` | Sections for groups, vendor icons for services, arrows for edges |
+| `architecture-beta` | Sections for groups, cards with vendor icons for services, arrows for edges |
 | `erDiagram` | One table per entity, arrows for relationships |
 | `flowchart` | Shapes (diamonds for decisions), arrows, dashed arrows |
 | `stateDiagram-v2` | Pill-shaped states with start and end dots |
-| Terraform, Pulumi, Bicep or CloudFormation | Networks as sections, services as icons, connections as arrows |
+| Terraform, Pulumi, Bicep or CloudFormation | Networks as sections, services as cards, connections as arrows |
 
 About 150 open icons are included: plain cloud shapes, Simple Icons brand marks, Lucide
 category icons (compute, database, storage, network and more), and data-platform logos.
@@ -53,7 +53,7 @@ program, a Bicep file or a CloudFormation template. Claude reads each resource's
 out what to draw:
 
 - **Sections:** networks, subnets and resource groups. A section with nothing in it is skipped.
-- **Icons:** the services a person would point to, such as databases, functions, clusters,
+- **Cards:** the services a person would point to, such as databases, functions, clusters,
   queues, buckets and load balancers. Claude matches each type to an icon, even types it has
   no example for, by working out the product name (`aws_opensearch_domain` becomes Amazon
   OpenSearch Service).
@@ -75,12 +75,15 @@ icons"* (or Azure, or Google Cloud), and the **import-icons** skill:
 3. Converts the icons on your computer into `~/.deezle-tech-diagrams/icons`.
 
 The plugin never downloads anything and makes no network requests. Until you import a
-vendor's set, its services are drawn with open category icons or plain shapes. Ask *"which
+vendor's set, its services are drawn with open category icons or plain shapes. Once you
+import it, that vendor's official icons become the default for its services on every new
+board. Ask *"which
 icons do I have?"* to check, or *"remove the imported icons"* to undo it.
 
-Ask for **card style** (*"draw it with cards"*) to get each service as a white card with its
-icon, provider and name, like the Deezle Infra Diagrams look. Each card and its two text
-lines are grouped, so they drag as one piece.
+Architecture and infrastructure-as-code boards draw each service as a **card**: a white card
+with its icon, provider and name. Each card and its two text lines are grouped, so they drag
+as one piece. If you'd rather have bare icons with a label, ask for **plain icons**
+(*"draw it with plain icons"*).
 
 ## Limits
 

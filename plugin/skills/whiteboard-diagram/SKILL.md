@@ -36,8 +36,7 @@ default on Enterprise plans). Say so in one line and give the Mermaid source ins
 | Mermaid | Board element |
 | --- | --- |
 | `group id(icon)[Label]` | `container`, `text` = Label. Nested groups nest. |
-| `service id(icon)[Label]` | `image` 64 × 64 with the icon, plus a `text` label |
-| `service` with no icon found | `shape` `rounded`, 160 × 64, `text` = Label |
+| `service id(icon)[Label]` | a card: one `image` 240 × 80 with the icon, plus two `text` lines (see **Cards**) |
 | `junction` | `shape` `ellipse`, 16 × 16 |
 | edge `a:R --> L:b` | `arrow` from a to b, `fromSide` right, `toSide` left |
 | edge with no arrowhead (`--`) | `arrow` with `head: "none"` |
@@ -72,14 +71,27 @@ image's `src`, with `"by": "claude"`. Never edit or retype an icon.
 - **`generic`, `open` (Simple Icons and Lucide) and `data` (data-platform logos)** are in
   this skill's `icons/` folder.
 
+**Imported icons come first.** Before choosing icons, list the files in
+`~/.deezle-tech-diagrams/icons/` to see which vendors are imported. For each service run by an
+imported vendor (an AWS, Azure or Google Cloud service, known from its label, its group, its
+IaC type or the person's description), use that vendor's ref, even when the Mermaid gave a
+generic or open icon such as `database`, `server`, `disk`, `open:kind-database`,
+`open:kubernetes`, `open:postgresql`, `open:googlecloud`, `open:googlecloudstorage` or
+`open:googlebigquery`. So an RDS service written `(database)` gets `aws:amazon-rds`, and a GKE
+cluster gets the Google Kubernetes Engine icon. When you write the Mermaid yourself, use
+vendor refs for those services from the start. Keep open icons for things no imported vendor
+runs (Stripe, Datadog, a self-hosted PostgreSQL server) and for vendors not imported. Use
+the open icons instead only if the person asks for them.
+
 If a vendor ref isn't imported, use the `open:kind-*` icon that fits the service (`compute`,
 `database`, `storage`, `network`, `security`, `analytics`, `marketplace`, `thirdparty`,
 `other`), or `open:googlecloud` for a Google Cloud service with no better match. If nothing
-fits, use the plain shape from the table. When vendor icons fell back, say so once in the
-final reply and mention that the import-icons skill adds the official ones.
+fits, draw the service without an icon (a card with no icon part, or a plain shape). When
+vendor icons fell back, say so once in the final reply and mention that the import-icons
+skill adds the official ones.
 
-**Card style (only when asked).** If the person asks for cards, draw each service as one
-`image`, 240 wide and 80 tall, instead of a bare icon. Build its `src` like this, all on one
+**Cards (the default).** Draw each service in an architecture or infrastructure-as-code
+diagram as a card: one `image`, 240 wide and 80 tall. Build its `src` like this, all on one
 line:
 
 `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 80' data-look='clean'>`
@@ -100,9 +112,11 @@ If a card's icon isn't found, draw the card without the `<g>` icon part and star
 x + 24. Keep the small line under about 22 characters (shorten the service name), and give the
 label `wrap` 160. Place cards 320 apart across and 160 apart down.
 
-**Labels.** Put a service's label where no arrow runs: to the left of the icon (right-aligned,
-`wrap` 140) when arrows leave its top, bottom and right, otherwise below it (centered,
-`wrap` 160).
+**Plain icons (only when asked).** If the person asks for plain or bare icons instead of
+cards, draw each service as an `image` 64 × 64 with the icon, plus a `text` label. A service
+with no icon found becomes a `shape` `rounded`, 160 × 64, with `text` = Label. Put the label
+where no arrow runs: to the left of the icon (right-aligned, `wrap` 140) when arrows leave
+its top, bottom and right, otherwise below it (centered, `wrap` 160).
 
 ## 4. Lay it out
 
@@ -123,8 +137,9 @@ There is no layout engine, so work out positions before writing anything.
    between rows for the wrap arrow and branch labels.
 3. **Spacing.** Measure gaps edge to edge, not center to center. Use 64 units between nodes an
    unlabeled arrow joins, and 144 when the arrow has a label (wider if the label is long:
-   about 8 units per character plus 48). Put architecture icons on a grid
-   of 260 between columns and 200 between rows, which leaves room for their labels. Size a
+   about 8 units per character plus 48). Put architecture cards on a grid
+   of 320 between columns and 160 between rows (plain icons: 260 and 200, which leaves room
+   for their labels). Size a
    table about 90 units wide per column and 32 tall per row. Line up the centers of anything
    an arrow joins, so arrows run straight.
 4. **Groups.** Size each container to hold its children plus 24 units of padding. A nested
@@ -160,4 +175,4 @@ what the ask needs, and never rebuild it.
   Azure icons look flatter than the originals.
 
 After the last write, reply in two or three sentences: what you drew, what you assumed, and
-anything left off (for example, icons that fell back to plain shapes).
+anything left off (for example, services drawn without an icon).

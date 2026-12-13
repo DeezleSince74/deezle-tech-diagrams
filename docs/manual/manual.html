@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Deezle Tech Diagrams — User Manual</title>
 <meta name="author" content="Made With Deezle">
-<meta name="description" content="User manual for Deezle Tech Diagrams 0.2.1, a Claude plugin that draws diagrams on a Claude Whiteboard.">
+<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.0, a Claude plugin that draws diagrams on a Claude Whiteboard.">
 <style>
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plexmono-400-latin.woff2") format("woff2"); font-weight: 400; }
@@ -92,7 +92,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h1>Deezle Whiteboard <span class="mark">Diagrams</span></h1>
   <p class="sub">Describe a system to Claude. Get a diagram on a whiteboard your team can share, comment on and edit.</p>
   <div class="shot"><img src="images/cards.png" width="1671" height="796" alt="Three rows of cloud service cards on a whiteboard: AWS, Azure and Google Cloud"></div>
-  <div class="meta"><span>User manual · <b>Version 0.2.1</b></span><span>madewithdeezle.com</span></div>
+  <div class="meta"><span>User manual · <b>Version 0.3.0</b></span><span>madewithdeezle.com</span></div>
 </div>
 
 <!-- ============ CONTENTS ============ -->
@@ -203,10 +203,10 @@ td:first-child { font-weight: 600; white-space: nowrap; }
 <section class="chapter">
   <p class="label"><span class="num">05</span>Looks</p>
   <h2>Card style and official icons</h2>
-  <p class="lede">Architecture boards use an icon for each service. Two options change how they look.</p>
+  <p class="lede">Architecture boards draw each service as a card. You can switch to plain icons, and you can add the official cloud icons.</p>
 
   <h3>Card style</h3>
-  <p>Ask for cards (<span class="prompt">"draw it with cards"</span>) to get each service as a white card with its icon, its provider and service, and its name. Each card and its two lines of text are grouped, so they drag as one piece.</p>
+  <p>Each service is drawn as a white card with its icon, its provider and service, and its name. Each card and its two lines of text are grouped, so they drag as one piece. If you'd rather have bare icons with a label, ask for plain icons (<span class="prompt">"draw it with plain icons"</span>).</p>
   <figure><img src="images/cards.png" width="1671" height="796" alt="Rows of cards for AWS, Azure and Google Cloud services, joined by arrows"><figcaption>Card style with the official AWS, Azure and Google Cloud icons</figcaption></figure>
 
   <h3>Official AWS, Azure and Google Cloud icons</h3>
@@ -216,7 +216,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
     <li>Asks you to download the icon zip from that page yourself and hand Claude the file.</li>
     <li>Converts the icons on your computer into <code>~/.deezle-tech-diagrams/icons</code>.</li>
   </ol>
-  <p>Until you import a vendor's set, its services use open icons or plain shapes. Ask <span class="prompt">"which icons do I have?"</span> to check, or <span class="prompt">"remove the imported icons"</span> to undo it.</p>
+  <p>Until you import a vendor's set, its services use open icons or plain shapes. Once you import it, that vendor's official icons become the default for its services on every new board. Ask <span class="prompt">"which icons do I have?"</span> to check, or <span class="prompt">"remove the imported icons"</span> to undo it.</p>
 </section>
 
 <!-- ============ 06 ============ -->
@@ -228,7 +228,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <table>
     <tr><th>In the file</th><th>On the board</th></tr>
     <tr><td>Networks and groups</td><td>Sections for networks, subnets and resource groups. A section with nothing in it is skipped.</td></tr>
-    <tr><td>Services</td><td>Icons or cards for the things a person would point to: databases, functions, clusters, queues, buckets and load balancers.</td></tr>
+    <tr><td>Services</td><td>Cards for the things a person would point to: databases, functions, clusters, queues, buckets and load balancers.</td></tr>
     <tr><td>References</td><td>Arrows that follow the way data or calls flow, so a queue points to the function that reads it.</td></tr>
     <tr><td>Links</td><td>A resource that only links two others, such as a Lambda event source mapping, becomes one arrow instead of a box.</td></tr>
     <tr><td>Settings</td><td>Left out: policies, security group rules, DNS (Domain Name System) records, bucket settings, and logging and monitoring setup. Ask for them if you want them drawn.</td></tr>
@@ -304,7 +304,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Get help</h3>
   <p>Visit madewithdeezle.com.</p>
 
-  <div class="end">Deezle Tech Diagrams 0.2.1 · User manual · November 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
+  <div class="end">Deezle Tech Diagrams 0.3.0 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
 </section>
 
 </body>
