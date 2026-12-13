@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Deezle Tech Diagrams — User Manual</title>
 <meta name="author" content="Made With Deezle">
-<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.6, a Claude plugin that draws diagrams on a Claude Whiteboard.">
+<meta name="description" content="User manual for Deezle Tech Diagrams 0.3.7, a Claude plugin that draws diagrams on a Claude Whiteboard.">
 <style>
 @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; }
 @font-face { font-family: "Plex Mono"; src: url("fonts/plexmono-400-latin.woff2") format("woff2"); font-weight: 400; }
@@ -92,7 +92,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h1>Deezle Whiteboard <span class="mark">Diagrams</span></h1>
   <p class="sub">Describe a system to Claude. Get a diagram on a whiteboard your team can share, comment on and edit.</p>
   <div class="shot"><img src="images/cards.png" width="1671" height="796" alt="Three rows of cloud service cards on a whiteboard: AWS, Azure and Google Cloud"></div>
-  <div class="meta"><span>User manual · <b>Version 0.3.6</b></span><span>madewithdeezle.com</span></div>
+  <div class="meta"><span>User manual · <b>Version 0.3.7</b></span><span>madewithdeezle.com</span></div>
 </div>
 
 <!-- ============ CONTENTS ============ -->
@@ -212,7 +212,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Official AWS, Azure and Google Cloud icons</h3>
   <p>The official cloud icons belong to Amazon, Microsoft and Google, so the plugin doesn't ship them. Each person gets their own copy, under the vendor's terms. Ask <span class="prompt">"use the official AWS icons"</span> (or Azure, or Google Cloud), and Claude:</p>
   <ol>
-    <li>Asks you for the icon files: upload icon files you converted on another computer, or download the icon zip yourself from the vendor's official page (Claude gives you the link and asks you to read the terms there) and hand it over.</li>
+    <li>Asks you for the icon files: upload icon files you converted on another computer, or download the icon zip yourself. Claude walks you through it one step at a time: open the vendor's official page, find the download, read and accept the terms, save the zip, and attach it or give its path.</li>
     <li>Unzips it into a temporary folder, then writes and runs a short Python converter there.</li>
     <li>Converts the icons into <code>~/.deezle-tech-diagrams/icons</code>.</li>
   </ol>
@@ -305,7 +305,7 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   <h3>Get help</h3>
   <p>Visit madewithdeezle.com.</p>
 
-  <div class="end">Deezle Tech Diagrams 0.3.6 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
+  <div class="end">Deezle Tech Diagrams 0.3.7 · User manual · December 2026<br>© 2026 Made With Deezle. Claude is a trademark of Anthropic. AWS, Azure and Google Cloud are trademarks of their owners.</div>
 </section>
 
 </body>

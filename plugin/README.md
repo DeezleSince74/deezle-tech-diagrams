@@ -73,8 +73,9 @@ them. Each person gets their own copy, under the vendor's terms. Ask *"use the o
 icons"* (or Azure, or Google Cloud), and the **import-icons** skill:
 
 1. Asks you for the icon files: upload icon files you converted on another computer, or
-   download the icon zip yourself from the vendor's official page (Claude gives you the link
-   and asks you to read the terms there) and hand it over.
+   download the icon zip yourself. For a download, Claude walks you through it one step at a
+   time: open the vendor's official page, find the download, read and accept the terms, save
+   the zip, and hand it over (attach it, or give its path).
 2. Unzips it into a temporary folder, then writes and runs a short Python converter there.
 3. Converts the icons into `~/.deezle-tech-diagrams/icons`.
 

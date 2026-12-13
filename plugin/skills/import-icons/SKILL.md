@@ -40,11 +40,41 @@ Ask which vendors the person wants, then suggest the two routes in this order:
    `azure-*.json` or `gcp-*.json` files from `~/.deezle-tech-diagrams/icons/` on a computer
    where they imported before.
 2. **Download the zip yourself and hand it over** (the suggested route for a first import):
-   give the official page above, ask them to read the icon terms there and download the
-   icon zip, then upload it or give its path. Don't summarize or restate the terms.
+   walk them through it with the steps below.
 
-If they ask you to download it for them, say this plugin doesn't download anything, and give
-the official page.
+If they ask you to download it for them, say this plugin doesn't download anything, and walk
+them through it instead.
+
+### Walk them through the download
+
+Give one step at a time, in plain words, and wait for them to say it's done before the next.
+Don't open the page yourself, and don't summarize, restate or judge the terms.
+
+1. **Open the page.** Give the vendor's official page from the table above as a link.
+2. **Find the download.** Tell them where to look. Pages change, so describe it loosely and
+   ask what they see if it doesn't match:
+   - **AWS:** a button or link to download the icon package (a zip).
+   - **Azure:** scroll to **Icon terms**. The download link sits just below the terms.
+   - **Google Cloud:** the page offers several downloads. Ask for three, saved one at a time:
+     the core products icons, the category icons and the legacy icons (each a zip).
+3. **Read the terms.** Ask them to read the vendor's icon terms on that page. If there's an
+   "I agree" box (Azure has one), they tick it only if they agree. If they don't agree, stop
+   and draw with the open icons.
+4. **Save the zip.** They click the download link. The zip usually lands in their Downloads
+   folder. Tell them not to unzip it or rename it.
+5. **Hand it over.**
+   - In Claude Code or Cowork: ask for the zip's path. If they don't know it, suggest
+     `~/Downloads` and ask for the file name (for Azure it looks like
+     `Azure_Public_Service_Icons_V25.zip`; the number changes).
+   - In a chat or a cloud session: ask them to attach the zip to their next message.
+
+Snags:
+- **No download link, or a sign-in screen:** ask what they see, and point them back to the
+  official page. Never suggest another site.
+- **The file isn't a .zip, or is tiny:** it's probably a web page, not the icons. Ask them to
+  try the link again.
+- **The upload is refused as too large:** in Claude Code or Cowork, give the path instead. In
+  a chat, say this vendor's set may be too large to upload there.
 
 ### 2. Take the file
 
