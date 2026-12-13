@@ -10,7 +10,7 @@
     {
       "name": "deezle-tech-diagrams",
       "source": "./plugin",
-      "description": "Draw cloud architecture (open icons, plus official AWS, Azure and Google Cloud icons you import), data models, flowcharts and state machines on a Claude Whiteboard. Skills only, with no server. Importing official icons may download the vendor's zip (only if you ask) and runs a short converter Claude writes on your computer.",
+      "description": "Draw cloud architecture (open icons, plus official AWS, Azure and Google Cloud icons you import), data models, flowcharts and state machines on a Claude Whiteboard. No server. Importing official icons may download the vendor's zip (only if you ask) and runs the plugin's one piece of code, a Python icon converter, on your computer.",
       "license": "MIT"
     }
   ]

@@ -7,9 +7,9 @@ Bicep or CloudFormation export. Claude draws it on a board you can share, commen
 edit with your team.
 
 This is a skills-only plugin with no server: it's instructions plus a set of open icons
-stored as JSON (JavaScript Object Notation). It ships no programs. When you import the
-official cloud icons, Claude downloads the vendor's zip (only if you ask it to) and writes
-and runs a short Python converter on your computer, from a guide in the skill.
+stored as JSON (JavaScript Object Notation). Its one piece of code is a Python icon converter in the import skill's
+guide. When you import the official cloud icons, Claude downloads the vendor's zip (only if you
+ask it to), then saves and runs that converter on your computer. The converter uses no network.
 
 ## What you need
 

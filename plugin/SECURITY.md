@@ -10,7 +10,7 @@ have a security report, without the details, and you'll be contacted.
 
 ## What the plugin does
 
-The plugin ships no programs and never contacts Made With Deezle, which runs no servers. Its
+The plugin never contacts Made With Deezle, which runs no servers. It ships one piece of code: a Python icon converter (standard library only), written out in the import skill's `converter.md`. It runs only when you import icons, uses no network, and writes only to `~/.deezle-tech-diagrams/icons`. Its
 skills tell Claude how to draw whiteboards and how to convert official icon zips. To convert
 them, Claude writes a short Python converter from the guide in the import skill
 (`converter.md`) and runs it on your computer. If you ask Claude to download a
