@@ -59,9 +59,9 @@ chat with code execution.
 
 ### 3. Convert
 
-Read `converter.md` in this skill's folder, then write its reference converter into a new,
-empty folder outside the unzipped one, exactly as listed there: don't redesign or retype it
-from memory, so every import gives the same names and the same icons. Run it with
+Read `converter.md` in this skill's folder, then write `convert_icons.py` from its spec into a
+new, empty folder outside the unzipped one. Follow every rule there exactly, so every import
+gives the same names and the same icons, and run the checks at the end of that page. Run it with
 `python3 -I` and give it paths; never run it from inside the unzipped folder.
 
 - **A vendor download:** `python3 -I <converter folder>/convert_icons.py <vendor> <unzipped folder>`,
@@ -79,7 +79,7 @@ language on the machine.
 
 ### 4. Check and report
 
-Read the script's summary: its `probe` says whether a well-known icon
+Read the converter's summary: its `probe` says whether a well-known icon
 (`aws:amazon-simple-storage-service`, `azure:key-vaults` or `gcp:big-query`) was found. Then
 delete the temporary download, unzip and converter folders (never the person's own zip). Report in two or three sentences: how many icons each vendor gave, how many were
 left out, that new boards will use them, and that each vendor's own terms cover how the

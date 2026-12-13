@@ -1,9 +1,8 @@
 # Privacy
 
 Deezle Tech Diagrams is a skills-only plugin. It is instructions and a set of open
-icons stored as JSON (JavaScript Object Notation) files. It has no server. Its one piece of code is a Python icon converter, written out in the import
-skill's guide. Claude saves it and runs it on your computer only when you import official icons,
-and deletes it afterward. It uses no network.
+icons stored as JSON (JavaScript Object Notation) files. It has no server. It ships no code. When you import official icons, Claude writes a short
+Python converter from a spec in the import skill and runs it on your computer for that import only, then deletes it. It uses no network.
 
 ## What it collects
 
