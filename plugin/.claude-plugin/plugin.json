@@ -2,7 +2,7 @@
   "name": "deezle-tech-diagrams",
   "displayName": "Deezle Tech Diagrams",
   "description": "Draw cloud architecture (Mermaid architecture-beta), data models (erDiagram), flowcharts and state machines on a Claude Whiteboard saved in your Claude account. Also reads Terraform, Pulumi, Bicep and CloudFormation exports you hand it. Ships open icons. An import skill adds the official AWS, Azure and Google Cloud icons from a zip you download yourself (Claude looks up the current link on the vendor's official page): Claude writes a short Python converter from the skill's spec, runs it on your computer and saves the icons in ~/.deezle-tech-diagrams/icons. No server, no accounts, no downloads by the plugin, and nothing is sent to the plugin's author.",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "author": {
     "name": "Derek Frempong"
   },

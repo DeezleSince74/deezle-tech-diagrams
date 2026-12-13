@@ -87,7 +87,7 @@ If the board has services from a vendor that isn't in that folder, offer once, b
 draw, to add their official icons, and let them pick the route: they upload the icon files
 they already converted on another computer (`azure-1.json` and so on, from
 `~/.deezle-tech-diagrams/icons/` there) or the vendor's zip, which they download themselves
-from the vendor's official page. A cloud session can't see the person's own computer, so an
+from the vendor's official page; say you'll walk them through it. A cloud session can't see the person's own computer, so an
 upload is how official icons reach it. On a yes, follow the
 import-icons skill, then draw. If they skip it,
 draw with open icons and don't ask again in this chat.

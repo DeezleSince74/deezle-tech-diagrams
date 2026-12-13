@@ -62,11 +62,13 @@ Don't summarize, restate or judge the terms.
    on the page come first.
 3. **Find the download.** If you found the link, they can click it once they've read the terms. Otherwise tell them where to look. Pages change, so describe it loosely and
    ask what they see if it doesn't match:
-   - **AWS:** a button or link to download the icon package (a zip).
-   - **Azure:** scroll to **Icon terms**. The download link sits just below the terms.
-   - **Google Cloud:** the page offers several downloads. Ask for three, saved one at a time:
-     the core products icons, the category icons and the legacy icons (each a zip).
-4. **Read the terms.** Ask them to read the vendor's icon terms on that page. If there's an
+   - **AWS:** "Icon package" (not "Microsoft PPTx toolkits").
+   - **Azure:** scroll to **Icon terms**. "Download SVG icons" sits just below the terms.
+   - **Google Cloud:** three zips, each behind "Download .zip file": "Core product icons",
+     "Product category icons" and "Legacy console icons". Ask for all three, one at a time.
+   (Names as of December 2026.) Never guess a different address.
+4. **Read the terms.** Ask them to read the vendor's icon terms or usage guidelines on that
+   page (on Google Cloud, the "Product icons overview" guide). If there's an
    "I agree" box (Azure has one), they tick it only if they agree. If they don't agree, stop
    and draw with the open icons.
 5. **Save the zip.** They click the download link. The zip usually lands in their Downloads
