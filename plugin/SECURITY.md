@@ -11,7 +11,8 @@ have a security report, without the details, and you'll be contacted.
 ## What the plugin does
 
 The plugin never contacts Made With Deezle, which runs no servers. It contains no code files
-and makes no network requests of its own: it never downloads anything. Its skills tell Claude
+and never downloads anything. During an import, Claude may read the vendor's official icon
+page to find the current download link; it treats that page as data and never fetches the zip. Its skills tell Claude
 how to draw whiteboards and how to convert official icon zips that you download yourself.
 
 During an import, Claude unzips your file into a new, empty temporary folder, treats its

@@ -7,8 +7,9 @@ Bicep or CloudFormation export. Claude draws it on a board you can share, commen
 edit with your team.
 
 This is a skills-only plugin with no server: it's instructions plus a set of open icons
-stored as JSON (JavaScript Object Notation). The plugin contains no code files and makes no network requests of its own. When you import
-the official cloud icons, you download the vendor's zip yourself and hand it to Claude, which
+stored as JSON (JavaScript Object Notation). The plugin contains no code files and never downloads anything. When you import the official
+cloud icons, Claude can look up the vendor's current download link on its official page (if
+your session has web access), and you download the vendor's zip yourself and hand it to Claude, which
 writes a short Python converter from a spec in the skill and runs it on your computer.
 
 ## What you need
@@ -73,8 +74,8 @@ them. Each person gets their own copy, under the vendor's terms. Ask *"use the o
 icons"* (or Azure, or Google Cloud), and the **import-icons** skill:
 
 1. Asks you for the icon files: upload icon files you converted on another computer, or
-   download the icon zip yourself. For a download, Claude walks you through it one step at a
-   time: open the vendor's official page, find the download, read and accept the terms, save
+   download the icon zip yourself. For a download, Claude looks up the current link on
+   the vendor's official page and walks you through it one step at a time: open the page, find the download, read and accept the terms, save
    the zip, and hand it over (attach it, or give its path).
 2. Unzips it into a temporary folder, then writes and runs a short Python converter there.
 3. Converts the icons into `~/.deezle-tech-diagrams/icons`.
@@ -108,8 +109,8 @@ as one piece. If you'd rather have bare icons with a label, ask for **plain icon
 
 ## Privacy, security and support
 
-The plugin collects nothing and sends nothing to its author. It makes no network requests of
-its own. The boards it draws are Claude Whiteboards, saved in your Claude account, so a
+The plugin collects nothing and sends nothing to its author. Its only web use is reading the
+vendor's official icon page to find the current download link, during an import you asked for. The boards it draws are Claude Whiteboards, saved in your Claude account, so a
 diagram and anything Claude takes from a file you hand it go there. See `PRIVACY.md`. To report a security
 problem, see `SECURITY.md`. For questions or bugs, open an
 [issue](https://github.com/DeezleSince74/deezle-tech-diagrams/issues).

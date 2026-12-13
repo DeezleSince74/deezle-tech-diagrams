@@ -12,9 +12,11 @@ author.
 
 ## Network requests
 
-The plugin makes none of its own and never downloads anything. If you want the official AWS,
-Azure or Google Cloud icons, you download the zip yourself from the vendor's own page and hand
-Claude the file. Your boards are saved in your Claude account (see below).
+The plugin never downloads anything, and nothing goes to the plugin's author. When you import
+the official AWS, Azure or Google Cloud icons, Claude may read the vendor's official icon page
+(with your session's web tool, if it has one) to find the current download link and give it to
+you. You download the zip yourself and hand Claude the file. Like any web visit, the vendor's
+site sees that its page was read; nothing about you or your diagrams is sent. Your boards are saved in your Claude account (see below).
 
 ## What it reads and writes on your computer
 
